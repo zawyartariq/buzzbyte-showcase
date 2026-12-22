@@ -161,3 +161,11 @@ h3{font-weight:600;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
   .tags li{opacity:1;transform:none;transition:none}
   .l2 em,.btn,.btn:after{transition:none}
 }
+
+/* motion layer: scroll progress, magnetic buttons */
+.progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--amber),var(--amber-2));transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+@supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+.btn.mag{transition:transform .35s var(--ease),box-shadow .2s;transform:translate(var(--mx,0),var(--my,0))}
+.btn.mag:hover{transform:translate(var(--mx,0),calc(var(--my,0px) - 2px))}
+@media (prefers-reduced-motion:reduce){.progress{display:none}.btn.mag{transform:none}}

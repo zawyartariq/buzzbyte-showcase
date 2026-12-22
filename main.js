@@ -94,4 +94,14 @@
   // section reveals
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // motion layer: scroll progress + magnetic buttons (mouse only), off with reduced motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const bar = document.createElement('div'); bar.className = 'progress'; document.body.append(bar);
+    if (!CSS.supports('animation-timeline: scroll()')) { let q = 0; addEventListener('scroll', () => { if (q) return; q = requestAnimationFrame(() => { q = 0; const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; }); }, { passive: true }); }
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.btn').forEach(b => {
+      b.classList.add('mag');
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 10 + 'px'); b.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 8 + 'px'); });
+      b.addEventListener('pointerleave', () => { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+    });
+  }
 })();
