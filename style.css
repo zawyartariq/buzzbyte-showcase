@@ -169,3 +169,40 @@ h3{font-weight:600;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
 .btn.mag{transition:transform .35s var(--ease),box-shadow .2s;transform:translate(var(--mx,0),var(--my,0))}
 .btn.mag:hover{transform:translate(var(--mx,0),calc(var(--my,0px) - 2px))}
 @media (prefers-reduced-motion:reduce){.progress{display:none}.btn.mag{transform:none}}
+
+/* ---- instant demo builder ---- */
+.cta .btn+.btn{margin-left:10px}
+@media (max-width:600px){.cta .btn+.btn{margin:12px 0 0}}
+.ix-wiz{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:28px 24px 22px;background:var(--ink-2);color:var(--cream);box-shadow:0 30px 80px -20px #000}
+.ix-wiz::backdrop{background:#0d0b0fcc;backdrop-filter:blur(4px)}
+.ix-wiz h2{font-size:clamp(26px,6vw,34px);margin:4px 0 18px;line-height:1.1}
+.ix-step{font-size:14px;color:var(--mute);margin:0}
+.ix-x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--cream);font-size:30px;line-height:1;cursor:pointer;padding:6px}
+.ix-wiz fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+.ix-wiz legend{font-weight:600;margin-bottom:12px;font-size:17px}
+.ix-wiz label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.ix-wiz input:not([type=radio]):not([type=color]):not([type=file]){font:inherit;font-size:17px;font-weight:400;min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid #f3e9d833;background:var(--ink);color:var(--cream);width:100%}
+.ix-wiz input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ix-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ix-types label{display:block;cursor:pointer}
+.ix-types input{position:absolute;opacity:0}
+.ix-types span{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid #f3e9d833;font-weight:500;font-size:16px}
+.ix-types input:checked+span{border-color:var(--amber);background:#ff7a1a22}
+.ix-types input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.ix-row{grid-template-columns:auto 56px auto!important;align-items:center;justify-content:start}
+.ix-row input[type=color]{width:56px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.ix-reset{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.ix-wiz input[type=file]{font-size:15px;font-weight:400}
+.ix-hint,.ix-note{font-size:14px;color:var(--mute);margin:0;font-weight:400}
+.ix-err{color:var(--amber-2);min-height:1.4em;margin:12px 0 0;font-size:15px}
+.ix-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.ix-nav .btn{min-height:50px}
+.ix-view{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--ink)}
+.ix-view[hidden]{display:none}
+.ix-view iframe{flex:1;width:100%;border:0;background:#fff}
+.ix-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink-2);flex-wrap:wrap}
+.ix-bar span{flex:1;min-width:200px;font-size:15px}
+.ix-bar .btn{font-size:15px;padding:10px 16px;min-height:44px}
+.ix-close{background:none;border:0;color:var(--cream);font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+html.ix-on{overflow:hidden}
+@media (max-width:600px){.ix-bar span{min-width:100%;font-size:14px}.ix-bar .btn{flex:1;justify-content:center}}
