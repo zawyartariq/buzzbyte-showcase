@@ -21,11 +21,18 @@
   // ---------- 3D hero (lazy) ----------
   let gl = null, glWant = false;
   const cv = d.querySelector('.p-gl');
-  const can3d = () => { if (!cv || R || (navigator.connection && navigator.connection.saveData)) return false; try { return !!d.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
+  const nav = navigator, low = (nav.deviceMemory && nav.deviceMemory <= 4) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4);
+  const can3d = () => {
+    if (!cv || R || (nav.connection && nav.connection.saveData) || (nav.deviceMemory && nav.deviceMemory < 2)) return false;
+    try { const c = d.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!c) return false;
+      const i = c.getExtension('WEBGL_debug_renderer_info'), r = i ? String(c.getParameter(i.UNMASKED_RENDERER_WEBGL)) : '';
+      c.getExtension('WEBGL_lose_context')?.loseContext();
+      return !/swiftshader|llvmpipe|software|basic render/i.test(r); // software GPU: poster only
+    } catch (e) { return false; } };
   function load3d() {
     if (!can3d()) return;
     import(base + 'hero3d.min.js').then(m => {
-      gl = m.mount(cv, { niche: H.dataset.niche, accent: H.dataset.accent, reduced: R });
+      gl = m.mount(cv, { niche: H.dataset.niche, accent: H.dataset.accent, reduced: R, low, onSlow: () => { cv.classList.remove('on'); const k = gl; gl = null; setTimeout(() => k && k.destroy(), 0); } });
       cv.classList.add('on'); if (glWant) gl.intro && gl.intro();
     }).catch(() => {});
   }
@@ -35,6 +42,30 @@
     if (!Split || el._split) return el._split;
     el._split = new Split(el, { type: 'lines', mask: 'lines', linesClass: 'ln' }); return el._split;
   };
+
+  // ---------- text effects: scramble-decode and a rolling kicker ----------
+  const AR = /[\u0600-\u06FF]/, GL = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789/#';
+  function scramble(el, to, dur = .9) {
+    if (R) { el.textContent = to; return; }
+    if (AR.test(to)) { el.textContent = to; return g.fromTo(el, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .6, ease }); }
+    const o = { p: 0 };
+    return g.to(o, { p: 1, duration: dur, ease: 'power2.out', onUpdate: () => {
+      const n = Math.floor(o.p * to.length);
+      el.textContent = to.slice(0, n) + [...to.slice(n)].map(ch => ch === ' ' ? ' ' : GL[(Math.random() * GL.length) | 0]).join('');
+    }, onComplete: () => (el.textContent = to) });
+  }
+  function rollKicker(el) {
+    const first = el.textContent, list = (el.dataset.roll || '').split('|').filter(s => s && !/⟦/.test(s));
+    if (R || !list.length) return;
+    const all = [...list, first]; let i = 0;
+    const tick = () => { if (!el.isConnected) return; scramble(el, all[i++ % all.length], .7); setTimeout(tick, 2600); };
+    setTimeout(tick, 2400);
+  }
+  function wordPunch(el) {
+    if (!el || R) return;
+    el.innerHTML = el.innerHTML.split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p : p.replace(/(\S+)/g, '<span class="pw">$1</span>')).join('');
+    g.from(el.querySelectorAll('.pw'), { scale: 1.6, autoAlpha: 0, filter: 'blur(10px)', duration: .7, stagger: .09, ease: 'back.out(1.6)', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  }
 
   // ---------- hero entrance (the end of the intro) ----------
   let heroIn = false;
@@ -47,6 +78,7 @@
     if (s) tl.from(s.lines, { yPercent: 110, stagger: .08 }, 0);
     tl.from(hero.querySelectorAll('.p-kick,.p-sub,.p-cta,.p-hero-foot'), { y: 24, autoAlpha: 0, stagger: .07, duration: 1 }, .25);
     tl.from(hero.querySelector('.p-stage'), { scale: 1.12, duration: 2.2 }, 0);
+    const kt = hero.querySelector('.p-kt'); kt && rollKicker(kt);
   }
 
   // ---------- intro ----------
@@ -102,8 +134,10 @@
     },
   };
   function common(v) {
+    v.querySelectorAll('.p-close-t').forEach(el => { if (!el._pw) { el._pw = 1; wordPunch(el); } else g.from(el.querySelectorAll('.pw'), { scale: 1.6, autoAlpha: 0, filter: 'blur(10px)', duration: .7, stagger: .09, ease: 'back.out(1.6)', scrollTrigger: { trigger: el, start: 'top 85%' } }); });
+    v.querySelectorAll('.p-vhead .p-kick').forEach(el => { const t = el.dataset.t || (el.dataset.t = el.textContent); scramble(el, t, .8); });
     v.querySelectorAll('[data-split], .p-h2, .p-vt').forEach(el => {
-      if (el.closest('.p-hero')) return; const s = splitLines(el); if (!s) return;
+      if (el.closest('.p-hero') || el.classList.contains('p-close-t')) return; const s = splitLines(el); if (!s) return;
       g.from(s.lines, { yPercent: 105, stagger: .08, duration: 1.1, ease, scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
     v.querySelectorAll('[data-r], .p-svclist li, .view:not([data-view=home]) section > .wrap > *').forEach(el => {

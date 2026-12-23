@@ -187,3 +187,4 @@ html[dir=rtl] .p-gl,html[dir=rtl] .p-poster{transform:scaleX(-1)}
 @media (orientation:portrait) and (max-width:860px){.p-hero{padding-top:47svh}.p-gl.on ~ .p-veil,.p-veil{background:linear-gradient(180deg,rgb(0 0 0/.25),transparent 30%,transparent 70%,var(--bg))}.p-h1{font-size:clamp(2.8rem,13.5vw,5.4rem)}}
 @media (orientation:portrait) and (max-width:860px){html[data-niche=laundry] .p-hero{padding-top:56svh}}
 @media (max-width:860px){.p-tabbar{grid-template-columns:repeat(var(--tabs,5),1fr)}}
+.p-kt{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(80vw,40ch)}.p-close-t .pw{display:inline-block;will-change:transform}
