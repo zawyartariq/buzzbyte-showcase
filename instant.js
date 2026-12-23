@@ -95,6 +95,7 @@
     doc.querySelectorAll('#services li, #services article, .p-card, .p-svclist li').forEach(el => { if (/⟦S\d⟧/.test(el.textContent)) el.remove(); });
     doc.querySelectorAll('.p-marq-t span').forEach(el => { if (/⟦S\d⟧/.test(el.textContent)) { if (el.nextElementSibling && el.nextElementSibling.tagName === 'I') el.nextElementSibling.remove(); el.remove(); } });
     doc.querySelectorAll('.p-card').forEach(c => { const ph = c.querySelector('.p-card-ph'), h = c.querySelector('h3'); if (ph && h) ph.textContent = h.textContent.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase(); });
+    doc.querySelectorAll('[data-roll]').forEach(el => { el.dataset.roll = el.dataset.roll.split('|').filter(x => x && !/⟦/.test(x)).join('|'); });
     const hn = doc.querySelector('.p-hs-n'); if (hn) hn.innerHTML = `<b>01</b> / ${String(svc.length).padStart(2, '0')}`;
     doc.querySelectorAll('li, span').forEach(el => { if (/^\s*0 reviews on Google\s*$/.test(el.textContent)) (el.closest('li') || el).remove(); });
     doc.querySelectorAll('.rating').forEach(el => { if (/null|^\s*0\b/.test(el.textContent)) el.remove(); });
