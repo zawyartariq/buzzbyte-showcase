@@ -92,16 +92,21 @@
     html = html.split('999000111222').join(digits);
     const doc = new DOMParser().parseFromString(html, 'text/html');
     // remove leftover unused service cards, the empty review count and the research link
-    doc.querySelectorAll('#services li, #services article').forEach(el => { if (/⟦S\d⟧/.test(el.textContent)) el.remove(); });
+    doc.querySelectorAll('#services li, #services article, .p-card, .p-svclist li').forEach(el => { if (/⟦S\d⟧/.test(el.textContent)) el.remove(); });
+    doc.querySelectorAll('.p-marq-t span').forEach(el => { if (/⟦S\d⟧/.test(el.textContent)) { if (el.nextElementSibling && el.nextElementSibling.tagName === 'I') el.nextElementSibling.remove(); el.remove(); } });
+    doc.querySelectorAll('.p-card').forEach(c => { const ph = c.querySelector('.p-card-ph'), h = c.querySelector('h3'); if (ph && h) ph.textContent = h.textContent.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase(); });
+    const hn = doc.querySelector('.p-hs-n'); if (hn) hn.innerHTML = `<b>01</b> / ${String(svc.length).padStart(2, '0')}`;
     doc.querySelectorAll('li, span').forEach(el => { if (/^\s*0 reviews on Google\s*$/.test(el.textContent)) (el.closest('li') || el).remove(); });
     doc.querySelectorAll('.rating').forEach(el => { if (/null|^\s*0\b/.test(el.textContent)) el.remove(); });
     doc.querySelectorAll('.demo-bar a').forEach(el => el.remove());
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
     const db = doc.querySelector('.demo-bar'); if (db) db.textContent = `Instant demo by BuzzByte for ${a.name}. Not a live website yet.`;
+    if (color) doc.documentElement.dataset.accent = color;
     if (color) { const st = doc.createElement('style'); st.textContent = `:root{--accent:${color};--accent-ink:${ink(color)}}`; doc.head.appendChild(st); }
     if (logo) doc.querySelectorAll('svg.mark').forEach(m => { const im = doc.createElement('img'); im.className = 'mark'; im.src = logo; im.alt = ''; im.width = 34; im.height = 34; im.style.objectFit = 'contain'; im.style.borderRadius = '8px'; m.replaceWith(im); });
     // absolute asset links: the demo runs from a blob URL
-    doc.querySelectorAll('link[href="site.css"], script[src="site.js"]').forEach(el => el.setAttribute(el.tagName === 'LINK' ? 'href' : 'src', new URL(el.getAttribute(el.tagName === 'LINK' ? 'href' : 'src'), location.href).href));
+    const abs = v => (/^(#|[a-z]+:|\/\/)/i.test(v) ? v : new URL(v, location.href).href);
+    doc.querySelectorAll('[src], link[href], [srcset]').forEach(el => { for (const at of ['src', 'href', 'srcset']) { const v = el.getAttribute(at); if (v && !(at === 'href' && el.tagName !== 'LINK')) el.setAttribute(at, at === 'srcset' ? v.split(',').map(x => { const [u, ...r] = x.trim().split(/\s+/); return [abs(u), ...r].join(' '); }).join(', ') : abs(v)); } });
     doc.title = `${a.name} · instant demo`;
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.documentElement.outerHTML], { type: 'text/html' }));
