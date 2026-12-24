@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The BuzzByte Brief</title>
+<meta name="description" content="One free email a week: the online-business and AI news that matters, and what to do about it.">
+<link rel="canonical" href="https://buzzbyte-showcase.vercel.app/brief">
+<meta property="og:title" content="The BuzzByte Brief"><meta property="og:description" content="What changed online this week, and what to do about it. One free email a week.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='60 40 390 430' fill='%231BBFB5'%3E%3Cpath d='M81 51H340C396 51 432 100 432 160C432 236 372 268 300 311L199 374L198 303L290 244C345 213 370 200 370 156C370 128 356 111 330 111H143L142 149L81 183Z'/%3E%3Cpath d='M82 242L223 155H257L258 202L144 277L143 399H320C364 399 388 356 363 320L413 289C447 346 428 460 318 460L81 461Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1BBFB5;--teal-deep:#14A79E;--ink:#06302E;--mist:#E1F6F4;--sun:#FFC52E;--white:#fff;--text:#24504D}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:750;line-height:1;letter-spacing:-.018em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--teal);position:relative;overflow:hidden}
+.hero .mark{position:absolute;width:980px;right:-190px;top:-150px;fill:var(--teal-deep);opacity:.55}
+.bar{position:relative;display:flex;align-items:center;gap:12px;padding-top:28px;font:700 20px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.bar svg{width:30px;fill:var(--ink)}
+.grid{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:64px;align-items:start}
+.pitch{padding:76px 0 104px}
+h1{font-size:clamp(46px,6.1vw,86px);font-stretch:90%;line-height:.97}
+.pitch p{font-size:21px;line-height:1.45;max-width:31em;margin:28px 0 32px}
+form[hidden]{display:none!important}.done{font-size:21px;font-weight:700;max-width:26em}
+form{display:flex;gap:8px;background:#fff;padding:8px;border-radius:16px;max-width:530px}
+input{flex:1;min-width:0;border:0;background:none;font:500 18px Figtree,sans-serif;color:var(--ink);padding:0 16px;height:56px;border-radius:10px}
+input::placeholder{color:#5b7c7a}
+button{font:700 17px Figtree,sans-serif;border:0;cursor:pointer}
+.go{background:var(--ink);color:#fff;padding:0 24px;height:56px;border-radius:10px;white-space:nowrap}
+.go:hover{background:#0b4744}
+.small{font-size:15.5px;margin-top:14px;font-weight:500}
+
+/* the actual issue */
+.mail{margin-top:52px;align-self:end;background:#fff;border-radius:22px 22px 0 0;padding:30px 34px 0;height:620px;overflow:hidden;position:relative;font-size:16px;line-height:1.5;color:var(--text)}
+.from{display:flex;gap:12px;align-items:center;padding-bottom:18px;border-bottom:2px solid var(--mist);color:var(--ink)}
+.from span{width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.from svg{width:22px;fill:var(--ink)}
+.from b{display:block;line-height:1.25}.from small{font-size:14px;color:var(--text)}
+.mail h3{font-size:27px;line-height:1.06;margin:22px 0 14px;color:var(--ink)}
+.mail p{margin-bottom:12px}.mail b{color:var(--ink)}
+.mail ol{padding-left:22px}.mail li{margin-bottom:8px;padding-left:4px}
+.mail li::marker{font-weight:700;color:var(--ink)}
+
+/* inside */
+.inside{padding:112px 0 120px}
+.inside>.wrap>h2{font-size:clamp(36px,4.6vw,62px);max-width:15em;font-stretch:90%}
+.lead{font-size:20px;color:var(--text);margin:20px 0 52px;max-width:34em}
+.parts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.parts h3{font-size:30px;line-height:1.05}
+.big{grid-column:span 7;background:var(--sun);border-radius:28px;padding:40px;display:flex;flex-direction:column;min-height:430px}
+.big strong{font:780 clamp(80px,11vw,158px)/.8 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em;margin:auto 0 24px;font-stretch:80%}
+.big p{max-width:27em;font-size:19px}
+.quick{grid-column:span 5;padding:10px 0 0 24px}
+.quick ul{list-style:none;padding:0;margin-top:22px}
+.quick li{padding:19px 0;border-top:2px solid var(--mist);color:var(--text);font-size:17px}
+.quick b{color:var(--ink);display:block;font-size:19px;line-height:1.3;margin-bottom:3px}
+.shop{grid-column:span 5;background:var(--mist);border-radius:28px;padding:36px}
+.dots{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;margin:26px 0 22px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#fff}
+.dots i.y{background:var(--teal-deep)}
+.shop p{color:var(--text);font-size:17px}.shop p b{color:var(--ink)}
+.prompt{grid-column:span 7;background:var(--ink);color:#fff;border-radius:28px;padding:40px;display:flex;flex-direction:column}
+.prompt blockquote{margin:22px 0 30px;font-size:21px;line-height:1.5;color:#CDE9E7}
+.copy{align-self:flex-start;margin-top:auto;background:var(--teal);color:var(--ink);padding:15px 22px;border-radius:12px}
+.copy:hover{background:#37d1c7}
+
+/* close */
+.close{background:var(--teal);position:relative;overflow:hidden}
+.close .wrap{padding-top:104px;padding-bottom:104px;position:relative}
+.close h2{font-size:clamp(44px,6.4vw,92px);font-stretch:86%;line-height:.94;max-width:11em;margin-bottom:36px}
+footer{padding:28px 0;font-size:15px;color:var(--text)}
+
+@media(max-width:900px){
+ .wrap{padding:0 22px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .pitch{padding:60px 0 0}.pitch p{font-size:19px;margin:22px 0 26px}
+ .mail{height:430px;margin-top:44px;padding:24px 24px 0}
+ .hero .mark{width:640px;right:-240px;top:120px}
+ .big,.quick,.shop,.prompt{grid-column:1/-1}
+ .big,.prompt,.shop{padding:28px;border-radius:22px}.big{min-height:360px}
+ .quick{padding:22px 0}.inside{padding:76px 0 84px}
+ .close .wrap{padding-top:72px;padding-bottom:72px}
+}
+@media(max-width:480px){form{flex-direction:column}input{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="b" viewBox="80 50 353 412"><path d="M81 51H340C396 51 432 100 432 160C432 236 372 268 300 311L199 374L198 303L290 244C345 213 370 200 370 156C370 128 356 111 330 111H143L142 149L81 183Z"/><path d="M82 242L223 155H257L258 202L144 277L143 399H320C364 399 388 356 363 320L413 289C447 346 428 460 318 460L81 461Z"/></symbol></svg>
+
+<header class="hero">
+ <svg class="mark" viewBox="0 0 353 412" aria-hidden="true"><use href="#b"/></svg>
+ <div class="wrap">
+  <div class="bar"><svg viewBox="0 0 353 412" aria-hidden="true"><use href="#b"/></svg>The BuzzByte Brief</div>
+  <div class="grid">
+   <div class="pitch">
+    <h1>What changed online this week, and what to do about it</h1>
+    <p>One free email a week for sellers, creators, freelancers and small business owners. Five minutes, plain English, clear next steps.</p>
+    <form data-kit action="https://app.kit.com/forms/10377166/subscriptions" method="post"><input type="email" name="email_address" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="go">Send me the Brief</button></form>
+    <div class="small" role="status">Free. Unsubscribe any time.</div>
+   </div>
+   <article class="mail" aria-label="A look at issue 1">
+    <div class="from"><span><svg viewBox="0 0 353 412" aria-hidden="true"><use href="#b"/></svg></span><div><b>3 AI upgrades that landed while you were wrapping presents</b><small>The BuzzByte Brief, issue 1</small></div></div>
+    <h3>Claude 5.6 is out, with up to double the limits until 3 Jan</h3>
+    <p><b>What happened:</b> Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December. Eligible paid plans get up to 2x their usual limits until 3 January.</p>
+    <p><b>What it means for you:</b> if you pay for Claude, now is a good time to clear the big, boring jobs.</p>
+    <p><b>What to do this week:</b></p>
+    <ol><li>List the 3 jobs you keep putting off.</li><li>Do the biggest one first, while the higher limits last.</li><li>Save the prompts that worked, so you can reuse them in January.</li></ol>
+    <h3>Three quick updates</h3><p><b>Google's new Gemini agent is free for eligible users.</b> It's an "Agent" tab in the Gemini app that works through multi-step tasks.</p>
+   </article>
+  </div>
+ </div>
+</header>
+
+<main class="inside"><div class="wrap">
+ <h2>Here's what's in the first issue</h2>
+ <p class="lead">Each week you get one big story, three quick updates and a prompt or tool to try.</p>
+ <div class="parts">
+  <section class="big"><h3>One big story, with the steps</h3><strong>2x</strong><p>Eligible paid Claude plans have up to double the usual limits until 3 January. We tell you which jobs to clear first.</p></section>
+  <section class="quick"><h3>Three quick updates</h3><ul>
+   <li><b>Google's new Gemini agent</b>Free for eligible users in four countries.</li>
+   <li><b>ChatGPT can watch and listen</b>GPT-6.3 Astra understands audio and video.</li>
+   <li><b>Gemini Live finishes the job</b>Lock your phone and it carries on working.</li></ul></section>
+  <section class="shop"><h3>A lesson from our own shop</h3><div class="dots" role="img" aria-label="238 suppliers emailed, at least 27 real replies"></div><p><b>We emailed 238 suppliers. At least 27 people wrote back.</b> The issue covers the two questions to ask in your very first email.</p></section>
+  <section class="prompt"><h3>A prompt you can use today</h3><blockquote id="p">You are an e-commerce copywriter. Using ONLY the facts in this listing and these reviews, rewrite the title (under 100 characters, main search phrase first) and a 5-bullet description. Use the words customers use in the reviews. Do not invent features, numbers or claims. List any facts you'd need from me.</blockquote><button class="copy" type="button">Copy this prompt</button></section>
+ </div>
+</div></main>
+
+<section class="close"><div class="wrap"><h2>Get the next one in your inbox</h2>
+ <form data-kit action="https://app.kit.com/forms/10377166/subscriptions" method="post"><input type="email" name="email_address" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="go">Send me the Brief</button></form>
+ <div class="small" role="status">Free. Unsubscribe any time.</div></div></section>
+<footer><div class="wrap">The BuzzByte Brief is written by the BuzzByte team.</div></footer>
+<script>
+const d=document.querySelector('.dots');for(let i=0;i<238;i++){const e=document.createElement('i');if(i<27)e.className='y';d.append(e)}
+document.querySelector('.copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('p').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy it'}setTimeout(()=>e.target.textContent='Copy this prompt',2000)}
+const joined=new URLSearchParams(location.search).has('joined');
+document.querySelectorAll('[data-kit]').forEach(f=>{const note=f.nextElementSibling,btn=f.querySelector('button');
+if(joined){f.hidden=true;note.className='small done';note.textContent="You're in. The BuzzByte Brief will arrive in your inbox once a week.";return}
+f.onsubmit=async e=>{e.preventDefault();btn.disabled=true;btn.textContent='Joining';note.textContent='';
+ try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();
+  if(j.status==='quarantined'&&j.url){location.href=j.url;return}
+  if(!r.ok||j.status!=='success')throw 0;
+  f.hidden=true;note.className='small done';note.textContent="Nearly there. We've emailed you a link: click it to confirm. Can't see it? Check spam."}
+ catch{note.textContent="That didn't go through. Check your email address and try again."}
+ btn.disabled=false;btn.textContent='Send me the Brief'}})
+</script>
+</body></html>
