@@ -63,9 +63,10 @@ header nav a{text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .L-center .hero h1,.L-center .hero p.sub{margin-inline:auto}.L-center .cta{justify-content:center}.L-center .hcard{display:none}
 .L-split .hero{background:var(--deep)}
 .L-split .hpic{left:auto;width:58%;animation:none}
+.L-split .hero:before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(180deg,#0c0e12a6,#0c0e1200);z-index:1}
 .L-split .hero:after{content:"";position:absolute;inset:0 58% 0 0;background:var(--deep)}
 .L-split .hero .wrap{grid-template-columns:minmax(0,.72fr) 1fr;padding:130px 0 72px;align-items:center}
-.L-split .hero .wrap .hcopy{padding-right:20px}.L-split .hcard{align-self:end}
+.L-split .hero .wrap .hcopy{padding-right:20px}.L-split .hero h1{font-size:clamp(40px,4.2vw,84px);max-width:none}.L-split .hcard{align-self:end}
 .L-frame .hero{background:var(--bg);color:var(--ink);padding:14px;min-height:100svh}
 .L-frame .hframe{position:absolute;inset:14px;border-radius:calc(var(--r) * 1.6);overflow:hidden}
 .L-frame .hframe:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0e12d8 0%,#0c0e1280 45%,#0c0e1200 75%),linear-gradient(0deg,#0c0e12cc,#0c0e1200 55%),linear-gradient(180deg,#0c0e1280,#0c0e1200 22%)}
